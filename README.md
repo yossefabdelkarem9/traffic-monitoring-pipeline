@@ -109,7 +109,7 @@ python simulator/traffic_producer.py
 1. **Independent Consumer Groups:** The real-time and batch pipelines consume from the exact same Kafka topic (`traffic-telemetry`) but use completely isolated consumer groups
 2. **Idempotency:** 
    - Real-time events use `event_id` as a Primary Key in Postgres to silently drop duplicates
-   - Batch pipelines use Airflow's `DAG_RUN_ID` as a `batch_id` to safely allow pipeline retries without creating duplicated historical aggregations
+   - Batch pipelines use Airflow's `DAG_RUN_ID` as a `batch_id` to safely allow pipeline retries without creating duplicated historical aggregations.
 3. **Automated Data Quality:** The pipeline features integrated Data Quality (DQ) checks that act as a circuit breaker. If validation (e.g., speed limit anomalies, NULL values) fails, the Airflow task fails.
 
 ---
